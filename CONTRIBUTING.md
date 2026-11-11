@@ -78,9 +78,4 @@ Invoke-Pester -Path . -CI
 
 ## Pull request checklist
 
-- [ ] `ci` is green and the branch is up to date with `main`
-- [ ] Tests cover the change and pass under Windows PowerShell 5.1
-- [ ] `CHANGELOG.md` has an `[Unreleased]` entry, or nothing changes for the user
-- [ ] Every README claim you added is backed by a published measurement
-- [ ] A shared bench file changed: the same change is in the sibling repository
-- [ ] `.github/` changed: the description says so
+A new pull request opens with this checklist from the [pull request template](https://github.com/vadyaravadim/.github/blob/main/PULL_REQUEST_TEMPLATE.md); tick what applies.
