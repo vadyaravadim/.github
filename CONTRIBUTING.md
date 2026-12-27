@@ -23,9 +23,10 @@ every change is reviewed with that in mind.
 
 ## The checks
 
-Every push and pull request runs `ci`, the shared
+Every pull request and every push to `main` runs `ci`, the shared
 [pipeline](https://github.com/vadyaravadim/latency-toolbox-ci/blob/main/.github/workflows/pipeline.yml).
-`main` takes a change only when the four checks below pass and the branch is up to date with `main`. The
+`main` takes a change only through a pull request, squashed or rebased, when the four checks below pass, the
+branch is up to date with `main`, the maintainer has approved it and every conversation is resolved. The
 workflows of a pull request from a fork run only after the maintainer approves them.
 
 - **ci / ascii**: every tracked `.ps1` is pure ASCII without a BOM. A BOM breaks `irm | iex`, and any other
@@ -63,8 +64,8 @@ Invoke-Pester -Path . -CI
 
 - The script stays one self-contained `.ps1` that runs from `irm | iex`.
 - `.VERSION` in the script stays `0.0.0`: the release stamps the real version.
-- A change a user would notice gets a bullet under `## [Unreleased]` in `CHANGELOG.md`, written for the person
-  who runs the tool: what changed on their machine and why it matters.
+- The pull request title becomes a line of the release notes. Write it in English for the person who runs the
+  tool: what changed on their machine.
 - The README claims only what a published measurement shows. An effect nobody measured is attributed to the
   guides that recommend the tweak or marked as not measured.
 - cpu-parking-disabler and msi-mode-utility share the bench files listed in
